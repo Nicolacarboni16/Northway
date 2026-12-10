@@ -1,0 +1,477 @@
+:root {
+    --cor-fundo: #ffffff;
+    --cinza-foto: #d9d6d0;
+
+    --branco: #ffffff;
+    --preto: #111111;
+    --cinza: #6b6b6b;
+
+    --preto-suave: #161616;
+    --preto-hover: #3a3a3a;
+
+    --erro: #b3261e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Consolas, "Courier New", monospace;
+    background-color: var(--cor-fundo);
+    color: var(--preto);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+a {
+    color: var(--preto);
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+/* faixa do topo */
+.aviso {
+    grid-area: aviso;
+    position: relative;
+    background-color: var(--preto-suave);
+    color: var(--branco);
+    text-align: center;
+    padding: 0.5em 0;
+    font-size: 0.8rem;
+}
+
+.aviso button {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--branco);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+/* links pequenos */
+.topo-links {
+    grid-area: links;
+    display: flex;
+    justify-content: flex-end;
+    gap: 2rem;
+    padding: 0.6em 1.5rem;
+    font-size: 0.75rem;
+    border-bottom: 1px solid var(--preto);
+}
+
+/* HEADER */
+
+.header {
+    grid-area: header;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 4.5rem;
+    padding-left: 1.5rem;
+    border-bottom: 1px solid var(--preto);
+    background-color: var(--cor-fundo);
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: Georgia, serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.3em;
+    line-height: 1.1;
+}
+
+.logo span {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.6em;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    gap: 1.5rem;
+    margin-left: auto;
+    padding-right: 1.5rem;
+}
+
+.menu > li {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s ease-in-out;
+}
+
+.menu > li:hover {
+    border-bottom-color: var(--preto);
+}
+
+.botoes {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    gap: 1.5rem;
+    padding: 0 1.5rem;
+    border-left: 1px solid var(--preto);
+}
+
+.botoes a:hover {
+    text-decoration: underline;
+}
+
+/* painel da loja */
+.painel-loja {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    background-color: var(--cor-fundo);
+    border-top: 1px solid var(--preto);
+    border-bottom: 1px solid var(--preto);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-1rem);
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+
+.item-loja:hover .painel-loja {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.painel-loja > div {
+    padding: 1.5rem;
+    border-right: 1px solid var(--preto);
+}
+
+.painel-loja > div:last-child {
+    padding: 0;
+    border-right: none;
+}
+
+.painel-loja h3 {
+    font-size: 0.8rem;
+    color: var(--cinza);
+    margin-bottom: 0.5rem;
+}
+
+.painel-loja li {
+    padding: 0.5em 0;
+}
+
+.painel-loja li::before {
+    content: "> ";
+}
+
+.painel-loja img {
+    display: block;
+    width: 100%;
+    height: 14rem;
+    object-fit: cover;
+    object-position: center 80%;
+    background-color: var(--cinza-foto);
+}
+
+.painel-loja p {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--preto);
+}
+
+/* layout pagina da loja */
+.container-loja {
+    display: grid;
+    min-height: 100vh;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+        "aviso"
+        "links"
+        "header"
+        "main";
+}
+
+.main {
+    grid-area: main;
+    min-width: 0;
+}
+
+/* em alta agora */
+.secao-alta {
+    position: relative;
+    border-bottom: 1px solid var(--preto);
+}
+
+.etiqueta {
+    display: inline-block;
+    font-size: 0.9rem;
+    padding: 0.8em 1.1em;
+    border: 1px solid var(--preto);
+    border-top: none;
+}
+
+/* cards dos produtos */
+.caixa-card {
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.card {
+    flex: 0 0 25%;
+    padding-bottom: 1.5rem;
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    background-color: var(--cinza-foto);
+    margin-bottom: 0.8rem;
+}
+
+.card h3 {
+    font-size: 0.9rem;
+    font-weight: normal;
+    padding: 0 0.8rem;
+}
+
+.preco {
+    margin-top: 0.3rem;
+    padding: 0 0.8rem;
+    color: var(--cinza);
+}
+
+/* marca */
+.colunas-marca {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.coluna-marca {
+    display: block;
+    border-right: 1px solid var(--preto);
+}
+
+.coluna-marca:last-child {
+    border-right: none;
+}
+
+.coluna-marca img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    background-color: var(--cinza-foto);
+}
+
+/* botao */
+.login-button {
+    display: inline-block;
+    padding: 0.7em 1.2em;
+    background-color: var(--preto-suave);
+    color: var(--branco);
+    border: none;
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.login-button:hover {
+    background-color: var(--preto-hover);
+}
+
+/* layout pagina login/registro */
+.container {
+    display: grid;
+    min-height: 100vh;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+        "header"
+        "main";
+}
+
+/* main do login */
+.container .main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1rem;
+}
+
+/* card login */
+.login-container {
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    padding: 2rem;
+    border: 1px solid var(--preto);
+}
+
+.login-container h2 {
+    text-align: center;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+}
+
+/* input */
+.input {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+}
+
+.input input {
+    padding: 0.8em;
+    border: 1px solid var(--preto);
+    font-family: inherit;
+}
+
+.input input:focus {
+    outline: 2px solid var(--preto-suave);
+}
+
+.erro {
+    min-height: 1.2em;
+    font-size: 0.8rem;
+    color: var(--erro);
+}
+
+/* redirecionamento */
+.login-container a {
+    text-align: center;
+    font-size: 0.8rem;
+}
+
+.login-container a:hover {
+    text-decoration: underline;
+}
+
+/* TELA DO USUÁRIO */
+
+/* layout pagina usuario */
+.container-usuario {
+    display: grid;
+    min-height: 100vh;
+    grid-template-rows: auto auto 1fr;
+    grid-template-columns: 16rem 1fr;
+    grid-template-areas:
+        "links links"
+        "header header"
+        "asidebar main";
+}
+
+/* barra lateral */
+.asidebar {
+    grid-area: asidebar;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-right: 1px solid var(--preto);
+}
+
+.asidebar ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.asidebar ul li {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    padding: 0.4em 0;
+}
+
+.asidebar ul li a:hover {
+    text-decoration: underline;
+}
+
+/* main da tela de usuario */
+.container-usuario .main {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 2rem;
+}
+
+/* celular */
+@media (max-width: 800px) {
+    .card {
+        flex-basis: 50%;
+    }
+
+    .colunas-marca {
+        grid-template-columns: 1fr;
+    }
+
+    .colunas-marca .coluna-marca {
+        border-right: none;
+        border-bottom: 1px solid var(--preto);
+    }
+
+    .menu {
+        display: none;
+    }
+
+    .topo-links {
+        gap: 1rem;
+        padding: 0.6em 1rem;
+    }
+
+    .topo-links a,
+    .botoes a {
+        white-space: nowrap;
+    }
+
+    .header {
+        padding-left: 1rem;
+    }
+
+    .logo {
+        font-size: 1.2rem;
+    }
+
+    .botoes {
+        gap: 1rem;
+        padding: 0 1rem;
+    }
+
+    .container-usuario {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "links"
+            "header"
+            "asidebar"
+            "main";
+    }
+
+    .asidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--preto);
+    }
+}
